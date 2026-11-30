@@ -37,13 +37,6 @@ function getInitialSeed(): PixelSeed {
 }
 
 function getInitialUiStyle(): UiStyle {
-  if (typeof window === 'undefined') return 'databank';
-  try {
-    const stored = window.localStorage.getItem(UI_STYLE_STORAGE_KEY);
-    if (stored === 'databank' || stored === 'pixel') return stored;
-  } catch {
-    // Ignore storage access errors
-  }
   return 'databank';
 }
 

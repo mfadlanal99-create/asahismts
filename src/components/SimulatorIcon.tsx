@@ -1,7 +1,9 @@
 import {
   Activity,
+  Anchor,
   CircleDot,
   Cog,
+  Compass,
   Cpu,
   Crosshair,
   Disc,
@@ -11,6 +13,7 @@ import {
   Layers,
   Radio,
   Ruler,
+  Scale,
   ScanLine,
   Thermometer,
   Triangle,
@@ -32,8 +35,12 @@ export function SimulatorIcon({
   switch (iconName) {
     case 'Activity':
       return <Activity className={className} />;
+    case 'Anchor':
+      return <Anchor className={className} />;
     case 'CircleDot':
       return <CircleDot className={className} />;
+    case 'Compass':
+      return <Compass className={className} />;
     case 'Cpu':
       return <Cpu className={className} />;
     case 'Crosshair':
@@ -52,6 +59,8 @@ export function SimulatorIcon({
       return <Radio className={className} />;
     case 'Ruler':
       return <Ruler className={className} />;
+    case 'Scale':
+      return <Scale className={className} />;
     case 'ScanLine':
       return <ScanLine className={className} />;
     case 'Thermometer':

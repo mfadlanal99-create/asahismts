@@ -45,6 +45,14 @@ import { irThermometerMeta } from '../simulators/ir-thermometer/irThermometerMet
 import { laserTachometerMeta } from '../simulators/laser-tachometer/laserTachometerMeta';
 import { vfdDriveMeta } from '../simulators/vfd-drive/vfdDriveMeta';
 import { fanucM900Meta } from '../simulators/fanuc-m900ib/fanucM900Meta';
+import { inclinedPlaneMeta } from '../simulators/inclined-plane/inclinedPlaneMeta';
+import { leverMeta } from '../simulators/lever-mechanics/leverMeta';
+import { pulleyMeta } from '../simulators/pulley-system/pulleyMeta';
+import { wheelScrewMeta } from '../simulators/wheel-axle-screw/wheelScrewMeta';
+import { springDamperMeta } from '../simulators/spring-mass-damper/springDamperMeta';
+import { camFollowerMeta } from '../simulators/cam-follower/camFollowerMeta';
+import { crankSliderMeta } from '../simulators/crank-slider/crankSliderMeta';
+import { pendulumGovernorMeta } from '../simulators/pendulum-governor/pendulumGovernorMeta';
 
 export interface SimulatorRegistryEntry {
   meta: SimulatorMeta;
@@ -406,6 +414,70 @@ export const SIMULATOR_REGISTRY: SimulatorRegistryEntry[] = [
       import('../simulators/fanuc-m900ib/FanucM900Simulator').then((m) => ({
         default: m.FanucM900Simulator,
       }))
+    ),
+  },
+  {
+    meta: pulleyMeta,
+    Component: lazy(() =>
+      import('../simulators/pulley-system/PulleySimulator').then((m) => ({
+        default: m.PulleySimulator,
+      }))
+    ),
+  },
+  {
+    meta: leverMeta,
+    Component: lazy(() =>
+      import('../simulators/lever-mechanics/LeverSimulator').then((m) => ({
+        default: m.LeverSimulator,
+      }))
+    ),
+  },
+  {
+    meta: inclinedPlaneMeta,
+    Component: lazy(() =>
+      import('../simulators/inclined-plane/InclinedPlaneSimulator').then(
+        (m) => ({ default: m.InclinedPlaneSimulator })
+      )
+    ),
+  },
+  {
+    meta: wheelScrewMeta,
+    Component: lazy(() =>
+      import('../simulators/wheel-axle-screw/WheelScrewSimulator').then(
+        (m) => ({ default: m.WheelScrewSimulator })
+      )
+    ),
+  },
+  {
+    meta: springDamperMeta,
+    Component: lazy(() =>
+      import('../simulators/spring-mass-damper/SpringDamperSimulator').then(
+        (m) => ({ default: m.SpringDamperSimulator })
+      )
+    ),
+  },
+  {
+    meta: camFollowerMeta,
+    Component: lazy(() =>
+      import('../simulators/cam-follower/CamFollowerSimulator').then(
+        (m) => ({ default: m.CamFollowerSimulator })
+      )
+    ),
+  },
+  {
+    meta: crankSliderMeta,
+    Component: lazy(() =>
+      import('../simulators/crank-slider/CrankSliderSimulator').then(
+        (m) => ({ default: m.CrankSliderSimulator })
+      )
+    ),
+  },
+  {
+    meta: pendulumGovernorMeta,
+    Component: lazy(() =>
+      import('../simulators/pendulum-governor/PendulumGovernorSimulator').then(
+        (m) => ({ default: m.PendulumGovernorSimulator })
+      )
     ),
   },
 ];
