@@ -53,6 +53,7 @@ import { springDamperMeta } from '../simulators/spring-mass-damper/springDamperM
 import { camFollowerMeta } from '../simulators/cam-follower/camFollowerMeta';
 import { crankSliderMeta } from '../simulators/crank-slider/crankSliderMeta';
 import { pendulumGovernorMeta } from '../simulators/pendulum-governor/pendulumGovernorMeta';
+import { planetaryGearMeta } from '../simulators/planetary-gear/planetaryGearMeta';
 
 export interface SimulatorRegistryEntry {
   meta: SimulatorMeta;
@@ -68,6 +69,14 @@ export const SIMULATOR_REGISTRY: SimulatorRegistryEntry[] = [
           default: m.Machine3DExplorerSimulator,
         })
       )
+    ),
+  },
+  {
+    meta: planetaryGearMeta,
+    Component: lazy(() =>
+      import('../simulators/planetary-gear/PlanetaryGearSimulator').then((m) => ({
+        default: m.PlanetaryGearSimulator,
+      }))
     ),
   },
   {
